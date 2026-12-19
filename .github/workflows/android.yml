@@ -1,0 +1,35 @@
+name: Build Android APK构建 Android APK: 构建 Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main- 主
+
+jobs:工作:
+  build:构建:
+    runs-on: ubuntu-latest运行环境ubuntu-latest运行环境: ubuntu-latest
+
+    steps:步骤步骤：步骤:
+      - name: Checkout      - 名称：结账
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:参数带：参数:
+          distribution发行版: temurin
+          java-version: '17'java版本: '17'
+
+      - name: Set up Gradle      - 名称：设置 Gradle设置 Gradle - 名称：设置 Gradle设置 Gradle - 名称：设置 Gradle设置 Gradle - 名称：设置 Gradle设置 Gradle - 名称：设置 Gradle设置 Gradle - 名称：设置 Gradle设置 Gradle - 名称：设置 Gradle设置 Gradle - 名称：设置 Gradle设置 Gradle - 名称：设置 Gradle设置 Gradle - 名称：设置 Gradle设置 Gradle - 名称：设置 Gradle设置 Gradle - 名称：设置 Gradle设置 Gradle - 名称：设置 Gradle设置 Gradle - 名称：设置 Gradle设置 Gradle - 名称：设置 Gradle设置 Gradle - 名称：设置 Gradle设置 Gradle - 名称：设置 Gradle设置 Gradle - 名称：设置 Gradle设置 Gradle - 名称：设置 Gradle设置 Gradle - 名称：设置 Gradle设置 Gradle - 名称：设置 Gradle设置 Gradle - 名称：设置 Gradle设置 Gradle - 名称：设置 Gradle设置 Gradle - 名称：设置 Gradle设置 Gradle - 名称：设置 Gradle设置 Gradle - 名称：设置 Gradle设置 Gradle - 名称：设置 Gradle设置 Gradle - 名称：设置 Gradle设置 Gradle - 名称：设置 Gradle设置 Gradle - 名称：设置 Gradle设置 Gradle - 名称：设置 Gradle设置 Gradle - 名称：设置 Gradle: 设置Gradle - 名称：设置 Gradle
+        uses: gradle/actions/setup-gradle@v4使用：gradle/actions/setup-gradle@v4用途：gradle/actions/setup-gradle@v4使用：gradle/actions/setup-gradle@v4用途：gradle/actions/setup-gradle@v4用途：gradle/actions/setup-gradle@v4用途：gradle/actions/setup-gradle@v4使用：gradle/actions/setup-gradle@v4
+
+      - name: Build APK      - 名称：构建 APK构建 APK - 名称：构建 APK      - name构建 APK - 名称：构建 APK构建 APK - 名称：构建 APK - name: Build APK      - 名称：构建 APK构建 APK - 名称：构建 APK: 构建 APK - 名称：构建 APK：构建 APK - 名称：构建 APK
+        run: |运行: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Upload APK      - 名称上传APK - 名称      - 名称上传APK - 名称上传APK - 名称 - 名称: 上传APK - 名称上传APK - 名称: 上传APK      - 名称: 上传APK - 名称上传APK - 名称 - 名称: 上传APK - 名称上传APK - 名称: 上传APK
+        uses: actions/upload-artifact@v4使用actions/upload-artifact@v4使用: actions/upload-artifact@v4用途: actions/upload-artifact@v4使用actions/upload-artifact@v4使用: actions/upload-artifact@v4： actions/upload-artifact@v4用途: actions/upload-artifact@v4使用actions/upload-artifact@v4使用: actions/upload-artifact@v4用途: actions/upload-artifact@v4使用actions/upload-artifact@v4使用: actions/upload-artifact@v4： actions/upload-artifact@v4
+        with:参数:
+          name: Android-APK名称: Android-APK
+          path: app/build/outputs/apk/debug/*.apk路径：app/build/outputs/apk/debug/*.apk
